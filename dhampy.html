@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coucou moi c'est Dhampy !</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #fff7fb;
+      color: #2d2d2d;
+    }
+
+    main {
+      width: min(90vw, 560px);
+      padding: 48px 24px;
+      text-align: center;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+    }
+
+    h2 {
+      margin: 0 0 42px;
+      font-size: clamp(1.25rem, 4vw, 1.8rem);
+      font-weight: 500;
+    }
+
+    .buttons {
+      position: relative;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    #noBtn {
+      background: #f7b7b7;
+      color: #7a1414;
+    }
+
+    #yesBtn {
+      background: #bff3c5;
+      color: #146b24;
+      z-index: 2;
+    }
+
+    #yesBtn.is-floating {
+      position: absolute;
+      animation: tiny-shake 0.14s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes tiny-shake {
+      0%   { transform: translate(-50%, -50%) rotate(0deg); }
+      25%  { transform: translate(calc(-50% - 2px), calc(-50% + 1px)) rotate(-1deg); }
+      50%  { transform: translate(calc(-50% + 2px), calc(-50% - 1px)) rotate(1deg); }
+      75%  { transform: translate(calc(-50% - 1px), calc(-50% - 2px)) rotate(-1deg); }
+      100% { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Coucou moi c'est Dhampy !</h1>
+    <h2>Tu veux être mon coupain ?</h2>
+
+    <div class="buttons" id="buttonsArea">
+      <button id="noBtn" type="button">Non jamais de la vie</button>
+      <button id="yesBtn" type="button">Oui bien-sûr !</button>
+    </div>
+  </main>
+
+  <script>
+    const buttonsArea = document.getElementById("buttonsArea");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    function moveYesAboveNo() {
+      const areaRect = buttonsArea.getBoundingClientRect();
+      const noRect = noBtn.getBoundingClientRect();
+
+      const centerX = noRect.left - areaRect.left + noRect.width / 2;
+      const aboveY = noRect.top - areaRect.top - 18;
+
+      yesBtn.classList.add("is-floating");
+      yesBtn.style.left = `${centerX}px`;
+      yesBtn.style.top = `${aboveY}px`;
+    }
+
+    function resetYesButton() {
+      yesBtn.classList.remove("is-floating");
+      yesBtn.style.left = "";
+      yesBtn.style.top = "";
+    }
+
+    noBtn.addEventListener("mouseenter", moveYesAboveNo);
+    noBtn.addEventListener("mouseleave", resetYesButton);
+  </script>
+</body>
+</html>
